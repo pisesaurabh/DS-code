@@ -1,0 +1,44 @@
+# Linear Search
+def linear_search(arr, key):
+    for i in range(len(arr)):
+        if arr[i] == key:
+            return i
+    return -1
+
+# Binary Search (list must be sorted)
+def binary_search(arr, key):
+    low = 0
+    high = len(arr) - 1
+
+    while low <= high:
+        mid = (low + high) // 2
+        if arr[mid] == key:
+            return mid
+        elif arr[mid] < key:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return -1
+
+# Main program
+accounts = [105, 203, 150, 98, 320, 410, 275]
+
+key = int(input("Enter Customer Account ID to search: "))
+
+# Linear search result
+lin_res = linear_search(accounts, key)
+if lin_res != -1:
+    print("Linear Search: Account ID found at position", lin_res)
+else:
+    print("Linear Search: Account ID not found")
+
+# Sorting list for binary search
+accounts.sort()
+print("Sorted Account IDs for Binary Search:", accounts)
+
+# Binary search result
+bin_res = binary_search(accounts, key)
+if bin_res != -1:
+    print("Binary Search: Account ID found at position", bin_res)
+else:
+    print("Binary Search: Account ID not found")
