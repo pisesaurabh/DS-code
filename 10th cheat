@@ -1,0 +1,64 @@
+-- Create Student Table
+CREATE TABLE Student(
+   Roll_No NUMBER,
+   Name VARCHAR2(20),
+   Marks NUMBER
+);
+
+Table created.
+
+-- Create Backup Table
+CREATE TABLE Student_Backup(
+   Roll_No NUMBER,
+   Name VARCHAR2(20),
+   Marks NUMBER
+);
+
+Table created.
+
+-- Create Trigger
+CREATE OR REPLACE TRIGGER student_trigger
+BEFORE DELETE
+ON Student
+FOR EACH ROW
+BEGIN
+   INSERT INTO Student_Backup
+   VALUES(:OLD.Roll_No, :OLD.Name, :OLD.Marks);
+END;
+/
+
+Trigger created.
+
+-- Insert Records
+INSERT INTO Student VALUES(1,'Rahul',85);
+
+1 row created.
+
+INSERT INTO Student VALUES(2,'Sneha',90);
+
+1 row created.
+
+-- Display Student Table
+SELECT * FROM Student;
+
+OUTPUT:
+
+ROLL_NO   NAME      MARKS
+--------------------------
+1         Rahul      85
+2         Sneha      90
+
+-- Delete Record
+DELETE FROM Student
+WHERE Roll_No = 1;
+
+1 row deleted.
+
+-- Display Backup Table
+SELECT * FROM Student_Backup;
+
+OUTPUT:
+
+ROLL_NO   NAME      MARKS
+--------------------------
+1         Rahul      85
